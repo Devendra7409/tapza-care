@@ -1,0 +1,197 @@
+/**
+ * Tiny i18n layer (bonus).
+ *
+ * A dictionary keyed by UI string id, with English, Hindi and Telugu. The
+ * audience is Indian patients, many of whom prefer Hindi or Telugu, so chrome
+ * strings are translated. Config-provided content (section titles, greetings)
+ * is authored per-config and is intentionally not run through this layer.
+ */
+export type LanguageCode = 'en' | 'hi' | 'te';
+
+export const LANGUAGES: { code: LanguageCode; label: string; native: string }[] = [
+  { code: 'en', label: 'English', native: 'English' },
+  { code: 'hi', label: 'Hindi', native: 'हिन्दी' },
+  { code: 'te', label: 'Telugu', native: 'తెలుగు' },
+];
+
+export const translations = {
+  en: {
+    'tab.home': 'Home',
+    'tab.bookings': 'Bookings',
+    'tab.prescriptions': 'Prescriptions',
+    'tab.profile': 'Profile',
+
+    'common.retry': 'Try again',
+    'common.cancel': 'Cancel',
+    'common.confirm': 'Confirm',
+    'common.loading': 'Loading…',
+    'common.offline': "You're offline — showing saved data",
+
+    'home.error.title': "Couldn't load your home",
+    'home.error.body': 'Please check your connection and try again.',
+
+    'bookings.title': 'Book an appointment',
+    'bookings.pickDate': 'Pick a date',
+    'bookings.pickSlot': 'Pick a slot',
+    'bookings.noSlots': 'No slots for this day',
+    'bookings.noSlots.body': 'Try another date — doctors open new slots daily.',
+    'bookings.fee': 'Consultation fee',
+    'bookings.confirm': 'Confirm booking',
+    'bookings.success': 'Appointment confirmed!',
+    'bookings.success.body': 'We’ve sent the details to your WhatsApp.',
+    'bookings.failed': 'Slot was just taken',
+    'bookings.failed.body': 'Please pick another slot.',
+    'bookings.slotsError': "Couldn't load slots",
+
+    'rx.title': 'Prescriptions',
+    'rx.empty': 'No prescriptions yet',
+    'rx.empty.body': 'Your prescriptions appear here after a clinic visit.',
+    'rx.error': "Couldn't load prescriptions",
+    'rx.schedule': 'Daily schedule',
+    'rx.morning': 'Morning',
+    'rx.afternoon': 'Afternoon',
+    'rx.night': 'Night',
+    'rx.taken': 'Taken',
+    'rx.markTaken': 'Mark as taken',
+    'rx.days': 'days',
+    'rx.remind': 'Remind me',
+    'rx.reminderSet': 'Reminders set for today',
+
+    'profile.title': 'Profile',
+    'profile.language': 'Language',
+    'profile.theme': 'Festival theme',
+    'profile.admin': 'Developer / Admin',
+    'profile.admin.body': 'Switch config, simulate latency and failures.',
+
+    'admin.title': 'Admin & resilience',
+    'admin.config': 'Active config',
+    'admin.normal': 'Normal day',
+    'admin.festival': 'Festival (Diwali)',
+    'admin.latency': 'Network latency',
+    'admin.failRate': 'Random failure rate',
+    'admin.failConfig': 'Force config fetch to fail',
+    'admin.emptyRx': 'Force empty prescriptions',
+    'admin.slotTaken': 'Force slot-taken (409)',
+    'admin.reset': 'Reset to defaults',
+  },
+  hi: {
+    'tab.home': 'होम',
+    'tab.bookings': 'बुकिंग',
+    'tab.prescriptions': 'पर्चे',
+    'tab.profile': 'प्रोफ़ाइल',
+
+    'common.retry': 'फिर कोशिश करें',
+    'common.cancel': 'रद्द करें',
+    'common.confirm': 'पुष्टि करें',
+    'common.loading': 'लोड हो रहा है…',
+    'common.offline': 'आप ऑफ़लाइन हैं — सहेजा गया डेटा दिखा रहे हैं',
+
+    'home.error.title': 'होम लोड नहीं हो पाया',
+    'home.error.body': 'कृपया कनेक्शन जाँचें और फिर कोशिश करें।',
+
+    'bookings.title': 'अपॉइंटमेंट बुक करें',
+    'bookings.pickDate': 'तारीख़ चुनें',
+    'bookings.pickSlot': 'समय चुनें',
+    'bookings.noSlots': 'इस दिन कोई स्लॉट नहीं',
+    'bookings.noSlots.body': 'दूसरी तारीख़ आज़माएँ — रोज़ नए स्लॉट खुलते हैं।',
+    'bookings.fee': 'परामर्श शुल्क',
+    'bookings.confirm': 'बुकिंग पक्की करें',
+    'bookings.success': 'अपॉइंटमेंट पक्की!',
+    'bookings.success.body': 'विवरण आपके WhatsApp पर भेज दिए हैं।',
+    'bookings.failed': 'स्लॉट अभी बुक हो गया',
+    'bookings.failed.body': 'कृपया दूसरा स्लॉट चुनें।',
+    'bookings.slotsError': 'स्लॉट लोड नहीं हो पाए',
+
+    'rx.title': 'पर्चे',
+    'rx.empty': 'अभी कोई पर्चा नहीं',
+    'rx.empty.body': 'क्लिनिक जाने के बाद आपके पर्चे यहाँ दिखेंगे।',
+    'rx.error': 'पर्चे लोड नहीं हो पाए',
+    'rx.schedule': 'रोज़ का शेड्यूल',
+    'rx.morning': 'सुबह',
+    'rx.afternoon': 'दोपहर',
+    'rx.night': 'रात',
+    'rx.taken': 'ले लिया',
+    'rx.markTaken': 'लिया हुआ चिह्नित करें',
+    'rx.days': 'दिन',
+    'rx.remind': 'याद दिलाएँ',
+    'rx.reminderSet': 'आज के लिए रिमाइंडर सेट',
+
+    'profile.title': 'प्रोफ़ाइल',
+    'profile.language': 'भाषा',
+    'profile.theme': 'त्योहार थीम',
+    'profile.admin': 'डेवलपर / एडमिन',
+    'profile.admin.body': 'कॉन्फ़िग बदलें, देरी और विफलता सिम्युलेट करें।',
+
+    'admin.title': 'एडमिन और रेज़िलियंस',
+    'admin.config': 'सक्रिय कॉन्फ़िग',
+    'admin.normal': 'सामान्य दिन',
+    'admin.festival': 'त्योहार (दिवाली)',
+    'admin.latency': 'नेटवर्क देरी',
+    'admin.failRate': 'यादृच्छिक विफलता दर',
+    'admin.failConfig': 'कॉन्फ़िग फ़ेच फ़ेल कराएँ',
+    'admin.emptyRx': 'खाली पर्चे दिखाएँ',
+    'admin.slotTaken': 'स्लॉट-टेकन (409) कराएँ',
+    'admin.reset': 'डिफ़ॉल्ट पर रीसेट',
+  },
+  te: {
+    'tab.home': 'హోమ్',
+    'tab.bookings': 'బుకింగ్‌లు',
+    'tab.prescriptions': 'ప్రిస్క్రిప్షన్‌లు',
+    'tab.profile': 'ప్రొఫైల్',
+
+    'common.retry': 'మళ్లీ ప్రయత్నించండి',
+    'common.cancel': 'రద్దు చేయి',
+    'common.confirm': 'నిర్ధారించు',
+    'common.loading': 'లోడ్ అవుతోంది…',
+    'common.offline': 'మీరు ఆఫ్‌లైన్‌లో ఉన్నారు — సేవ్ చేసిన డేటా',
+
+    'home.error.title': 'హోమ్ లోడ్ కాలేదు',
+    'home.error.body': 'దయచేసి కనెక్షన్ తనిఖీ చేసి మళ్లీ ప్రయత్నించండి.',
+
+    'bookings.title': 'అపాయింట్‌మెంట్ బుక్ చేయండి',
+    'bookings.pickDate': 'తేదీ ఎంచుకోండి',
+    'bookings.pickSlot': 'స్లాట్ ఎంచుకోండి',
+    'bookings.noSlots': 'ఈ రోజు స్లాట్‌లు లేవు',
+    'bookings.noSlots.body': 'వేరే తేదీ ప్రయత్నించండి — రోజూ కొత్త స్లాట్‌లు.',
+    'bookings.fee': 'సంప్రదింపు రుసుము',
+    'bookings.confirm': 'బుకింగ్ నిర్ధారించు',
+    'bookings.success': 'అపాయింట్‌మెంట్ నిర్ధారించబడింది!',
+    'bookings.success.body': 'వివరాలు మీ WhatsApp కు పంపాం.',
+    'bookings.failed': 'స్లాట్ ఇప్పుడే బుక్ అయింది',
+    'bookings.failed.body': 'దయచేసి వేరే స్లాట్ ఎంచుకోండి.',
+    'bookings.slotsError': 'స్లాట్‌లు లోడ్ కాలేదు',
+
+    'rx.title': 'ప్రిస్క్రిప్షన్‌లు',
+    'rx.empty': 'ఇంకా ప్రిస్క్రిప్షన్‌లు లేవు',
+    'rx.empty.body': 'క్లినిక్ సందర్శన తర్వాత ఇక్కడ కనిపిస్తాయి.',
+    'rx.error': 'ప్రిస్క్రిప్షన్‌లు లోడ్ కాలేదు',
+    'rx.schedule': 'రోజువారీ షెడ్యూల్',
+    'rx.morning': 'ఉదయం',
+    'rx.afternoon': 'మధ్యాహ్నం',
+    'rx.night': 'రాత్రి',
+    'rx.taken': 'తీసుకున్నారు',
+    'rx.markTaken': 'తీసుకున్నట్టు గుర్తించు',
+    'rx.days': 'రోజులు',
+    'rx.remind': 'గుర్తు చేయి',
+    'rx.reminderSet': 'ఈ రోజుకి రిమైండర్‌లు సెట్',
+
+    'profile.title': 'ప్రొఫైల్',
+    'profile.language': 'భాష',
+    'profile.theme': 'పండుగ థీమ్',
+    'profile.admin': 'డెవలపర్ / అడ్మిన్',
+    'profile.admin.body': 'కాన్ఫిగ్ మార్చండి, లేటెన్సీ & వైఫల్యం అనుకరించండి.',
+
+    'admin.title': 'అడ్మిన్ & రెజిలియన్స్',
+    'admin.config': 'క్రియాశీల కాన్ఫిగ్',
+    'admin.normal': 'సాధారణ రోజు',
+    'admin.festival': 'పండుగ (దీపావళి)',
+    'admin.latency': 'నెట్‌వర్క్ లేటెన్సీ',
+    'admin.failRate': 'యాదృచ్ఛిక వైఫల్య రేటు',
+    'admin.failConfig': 'కాన్ఫిగ్ ఫెచ్ విఫలం చేయి',
+    'admin.emptyRx': 'ఖాళీ ప్రిస్క్రిప్షన్‌లు',
+    'admin.slotTaken': 'స్లాట్-టేకెన్ (409)',
+    'admin.reset': 'డిఫాల్ట్‌కు రీసెట్',
+  },
+} as const;
+
+export type TranslationKey = keyof (typeof translations)['en'];

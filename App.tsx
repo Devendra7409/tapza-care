@@ -13,24 +13,29 @@ import { RootNavigator } from '@/navigation/RootNavigator';
 
 /**
  * App root. Provider order matters:
- *   gesture root -> safe area -> query -> bottom-sheet modals -> config/theme.
+ *   gesture root -> safe area -> query -> config/theme -> bottom-sheet modals.
+ *
  * ConfigProvider gates the tree on the first `/config` load and installs the
- * theme, so every screen below already has config-derived colours.
+ * theme. BottomSheetModalProvider must sit INSIDE it: @gorhom/bottom-sheet
+ * renders modal content through a portal mounted at the provider's location, so
+ * if the provider were above ThemeProvider, a sheet calling `useTheme` would
+ * throw "must be used within a ThemeProvider". Keeping it here also leaves the
+ * sheet under QueryClientProvider for its data hooks.
  */
 export default function App(): React.ReactElement {
   return (
     <GestureHandlerRootView style={{ flex: 1 }}>
       <SafeAreaProvider>
         <QueryClientProvider client={queryClient}>
-          <BottomSheetModalProvider>
-            <ConfigProvider
-              loadingFallback={<HomeSkeleton />}
-              errorFallback={(retry) => <ConfigBootError onRetry={retry} />}
-            >
+          <ConfigProvider
+            loadingFallback={<HomeSkeleton />}
+            errorFallback={(retry) => <ConfigBootError onRetry={retry} />}
+          >
+            <BottomSheetModalProvider>
               <StatusBar style="auto" />
               <RootNavigator />
-            </ConfigProvider>
-          </BottomSheetModalProvider>
+            </BottomSheetModalProvider>
+          </ConfigProvider>
         </QueryClientProvider>
       </SafeAreaProvider>
     </GestureHandlerRootView>

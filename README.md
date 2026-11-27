@@ -85,6 +85,25 @@ eas build -p android --profile preview   # eas.json preview profile → APK
 
 ---
 
+## Demo & screenshots
+
+A full walkthrough (both themes, booking success, prescriptions) is recorded at
+[`docs/demo.mp4`](docs/demo.mp4), captured on a Pixel 9a emulator running the
+release APK. Key screens live in [`docs/screenshots/`](docs/screenshots):
+
+| | | |
+|---|---|---|
+| ![Home – normal](docs/screenshots/01-home-normal.png) | ![Home – Diwali](docs/screenshots/05-home-festival.png) | ![Admin / resilience](docs/screenshots/03-admin.png) |
+| Home (normal theme) | Home (Diwali — runtime config switch) | Admin & resilience controls |
+| ![Slot sheet](docs/screenshots/08-slot-sheet.png) | ![Booking success](docs/screenshots/09-booking-success.png) | ![Forced 409](docs/screenshots/13-booking-409.png) |
+| Gesture slot sheet | Custom success animation | Forced slot‑taken (409) rollback |
+| ![Prescription schedule](docs/screenshots/11-prescription-detail.png) | ![Dose taken](docs/screenshots/12-dose-taken.png) | ![Bookings](docs/screenshots/06-bookings-list.png) |
+| Morning/afternoon/night schedule | Mark dose taken (progress) | Doctor list |
+
+> The whole app was launched on a device and driven through every flow — that
+> run caught and fixed a real bug (a bottom‑sheet rendered outside the
+> `ThemeProvider`); see the commit history.
+
 ## What's built
 
 **1. Home — Zepto‑style, config‑driven**

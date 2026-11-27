@@ -76,3 +76,25 @@ blind.
 - `npm test` — 15 tests across config validation, section rendering, booking.
 - `npx expo export --platform android` — full Metro/Hermes bundle succeeds, which
   exercises the entire import graph.
+- **Built the release APK and ran it on a Pixel 9a emulator**, driving every
+  flow. This caught a real bug the static checks could not: opening the slot
+  sheet threw `useTheme must be used within a ThemeProvider`, because
+  `@gorhom/bottom-sheet` renders modal content through a portal mounted where
+  `BottomSheetModalProvider` sits — and I had placed that provider *above*
+  `ThemeProvider`. Fixed by moving it inside. Lesson logged here precisely
+  because "typecheck + tests + bundle all pass" is not the same as "it runs".
+
+## Toolchain bugs the device build surfaced (and the fixes)
+
+Fixing the Android build was itself a debugging exercise worth owning:
+
+1. `@expo/vector-icons` `^` range floated to 14.1.0 → pulled `expo-font@58`
+   (a much newer SDK line) whose Gradle build applies an `expo-module-gradle-plugin`
+   convention that SDK 52's autolinking doesn't register. Fix: pin `~14.0.4` and
+   override `expo-font` to `13.0.4`.
+2. After the pin, npm nested the single `expo-font` under `expo` only, so
+   top-level `@expo/vector-icons` couldn't resolve it. Fix: clean reinstall to
+   re-hoist.
+3. `expo-modules-core` selected a Compose compiler for Kotlin 1.9.25 while RN
+   0.76 ships Kotlin 1.9.24. Fix: pin `kotlinVersion: "1.9.24"` via
+   `expo-build-properties`.

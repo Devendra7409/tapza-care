@@ -53,16 +53,35 @@ A debug/preview APK is attached to the **GitHub Release**. To install:
 2. On your Android phone, enable *Install unknown apps* for your browser/files app.
 3. Open the APK and install.
 
-To build it yourself (EAS):
+### Build the APK yourself
+
+**Locally (no Expo account needed)** — this is how the shipped APK was built, on
+macOS with JDK 17 + Android SDK (platform 35, build-tools 35, NDK 27):
+
+```bash
+npm install
+npx expo prebuild --platform android   # generates android/ from app.json
+cd android && ./gradlew assembleRelease
+# → android/app/build/outputs/apk/release/app-release.apk  (signed, standalone)
+```
+
+The `release` build type is signed with the debug keystore (see
+`app/build.gradle`), so the APK installs on any device without extra keystore
+setup. For a Play upload you'd swap in your own keystore.
+
+**Or in the cloud (EAS):**
 
 ```bash
 npm i -g eas-cli
-eas build -p android --profile preview   # produces an installable APK
+eas init                                 # sets your own projectId in app.json
+eas build -p android --profile preview   # eas.json preview profile → APK
 ```
 
-> The `eas.json` `preview` profile is set to `buildType: apk`. The placeholder
-> `projectId` in `app.json` must be replaced with your own EAS project id first
-> (`eas init`).
+> **Toolchain note:** `app.json` pins `kotlinVersion: "1.9.24"` (via
+> `expo-build-properties`) to match the RN 0.76 Kotlin toolchain — without it,
+> `expo-modules-core` selects a Compose compiler built for Kotlin 1.9.25 and the
+> native build fails. The `android/`/`ios/` folders are **not** committed; they
+> regenerate from `app.json` on `expo prebuild`.
 
 ---
 

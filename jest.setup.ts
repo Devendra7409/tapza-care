@@ -15,3 +15,20 @@ jest.mock('react-native/Libraries/Animated/NativeAnimatedHelper', () => ({}), {
 jest.mock('@react-native-async-storage/async-storage', () =>
   require('@react-native-async-storage/async-storage/jest/async-storage-mock'),
 );
+
+// Icons are presentational and their font loader (expo-font) isn't available in
+// the jest environment, so stub every @expo/vector-icons set with a light
+// component that just renders its glyph name.
+jest.mock('@expo/vector-icons', () => {
+  const React = require('react');
+  const { Text } = require('react-native');
+  const IconStub = ({ name, ...rest }: { name?: string }) =>
+    React.createElement(Text, rest, name ?? '');
+  return new Proxy(
+    { __esModule: true } as Record<string, unknown>,
+    {
+      get: (target, prop: string) =>
+        prop in target ? target[prop] : IconStub,
+    },
+  );
+});
